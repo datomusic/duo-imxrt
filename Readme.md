@@ -12,6 +12,8 @@ use `uv run update_firmware.py [firmware-file-path]` to start firmware update.
 
 If on Mac you get an error `usb.core.NoBackendError: No backend available`, please install libusb by running `brew install libusb`.
 
+If the DUO no longer starts, see [If the DUO no longer starts](docs/custom-firmware.md#if-the-duo-no-longer-starts).
+
 ## Building the firmware
 Make sure you have version 12.3.rel1 of the Arm GNU Toolchain for embedded installed: https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads . It has 'eabi' in the filename. Versions 13 and 14 do not work: the build stops with `This header is not available in freestanding mode`.
 

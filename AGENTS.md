@@ -47,7 +47,8 @@ firmware, so always build `duo` yourself before you call a change done.
 - There is **no fallback image**. The updater erases the current firmware, and
   uses a MIDI SysEx message (`F0 7D 64 0B F7`) to enter the bootloader. Firmware
   that does not start, or has broken USB MIDI or SysEx, cannot be replaced that
-  way.
+  way. The user then has to open the DUO and short the two pads next to the
+  headphone jack while plugging it in (see `docs/custom-firmware.md`).
 - So take extra care with `midi_handle_sysex` and `enter_dfu`, USB setup,
   `core/lib/board*.c`, clock configuration and the linker scripts. Tell the user
   about this risk before they flash a change there.

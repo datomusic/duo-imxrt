@@ -85,7 +85,21 @@ Brains 2.1 and 2.3, `capacitive` for 2.0) and flash it from `tools/updater`:
 uv run update_firmware.py /path/to/firmware.bin
 ```
 
-This only works while the firmware on the DUO still starts and answers over USB
-MIDI. The DUO does not keep a spare copy of the old firmware. So start with
-sound and light changes, and leave the MIDI, USB, clock and board code alone
-until you know how to recover a DUO that does not start.
+This works while the firmware on the DUO still starts and answers over USB MIDI.
+The DUO does not keep a spare copy of the old firmware, so if it no longer
+starts you have to open it, as described below. To avoid that, start with sound
+and light changes, and leave the MIDI, USB, clock and board code alone.
+
+### If the DUO no longer starts
+
+You can still get into the bootloader by hand:
+
+1. Unplug the DUO and unscrew it to open it.
+2. Find the two pads next to the headphone jack on the circuit board.
+3. Short the two pads together, for example with metal tweezers, and keep them
+   shorted while you plug the DUO into your computer.
+4. In `tools/updater`, run `uv run update_firmware.py /path/to/firmware.bin` with
+   a release firmware. It cannot find the DUO over MIDI and asks you to enter the
+   bootloader manually. You already did, so press Enter.
+5. When it reports `flashed successfully`, unplug the DUO, close it and plug it
+   back in.
